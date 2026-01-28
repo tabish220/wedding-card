@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation - Saleem & Family</title>
+
+    <!-- =========================================
+       WHATSAPP / FACEBOOK LINK PREVIEW SETTINGS
+    ========================================= -->
+    <meta property="og:title" content="Wedding Invitation: Saleem & Family" />
+    <meta property="og:description" content="We invite you to celebrate our Mehandi & Walima. Click to view the invitation." />
+    
+    <!-- NOTE: Agar apka Cloudflare link change ho to neeche wale 2 links update karein -->
+    <meta property="og:image" content="https://omaha-inkjet-calls-oasis.trycloudflare.com/front.png" />
+    <meta property="og:url" content="https://omaha-inkjet-calls-oasis.trycloudflare.com" />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* =========================================
+           CORE STYLES
+        ========================================= */
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FFF9F0;
+            --gold: #764f02;
+            --gold-light: #F5D98A;
+            --text-dark: #2C3E2D;
+            --text-light: #7A8A7C;
+            --white: #FFFFFF;
+        }
+
+        /* Direction Button Style */
+        .btn-direction {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #d9534f; /* Red color */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-direction:hover {
+            background-color: #c9302c;
+            color: #fff;
+        }
+
+        .btn-direction i {
+            margin-left: 5px;
+        }
+
+        /* Adjust Timeline spacing inside sections */
+        .timeline {
+            margin-bottom: 50px; /* Space between timeline and map */
+        }
+
+        /* ===== ROSE PETALS CSS ===== */
+        .rose-petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #e74c3c 0%, #c0392b 50%, #a93226 100%);
+            border-radius: 50% 0 50% 50%;
+            pointer-events: none;
+            z-index: 99999;
+            opacity: 0.9;
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
+        }
+
+        /* =========================================
+           FLASH EFFECT STYLES
+        ========================================= */
+        #flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ffffff 0%, #fdfbf7 100%);
+            z-index: 99998;
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #flash.active {
+            display: flex;
+            animation: flashSequence 3s ease-in-out forwards;
+        }
+
+        .flash-content {
+            text-align: center;
+            z-index: 99999;
+            position: relative;
+        }
+
+        .flash-intro {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #bfa65a;
+            margin-bottom: 5px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 2.5s ease-in-out forwards;
+        }
+
+        .flash-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #2C3E2D;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: textReveal 2.5s ease-in-out 0.3s forwards;
+        }
+
+        @keyframes flashSequence {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+            20% { opacity: 1; transform: translateY(0) scale(1); }
+            80% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-20px) scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .flash-intro { font-size: 2.5rem; }
+            .flash-title { font-size: 1.4rem; letter-spacing: 3px; }
+        }
+
+        /* =========================================
+           SUBTITLE BOX STYLES
+        ========================================= */
+        .subtitle-box {
+            position: relative;
+            height: 100px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 20px auto;
+            border-top: 1px solid rgba(255, 235, 10, 0.7);
+            border-bottom: 1px solid rgba(255, 222, 10, 0.7);
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .subtitle-slide {
+            position: absolute;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease;
+            text-align: center;
+            padding: 0 10px;
+            pointer-events: none;
+        }
+
+        .subtitle-slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .arabic-text { font-family: 'Amiri', serif; font-size: 1.8rem; color: #edb63e; margin-bottom: 2px; }
+        .english-trans { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #fff; font-style: italic; }
+        .event-date-sub { font-family: 'Cinzel', serif; color: #edb63e; font-size: 1.2rem; font-weight: 600; }
+        .event-name-sub { font-family: 'Cormorant Garamond', serif; color: #fff; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; }
+        .venue-sub { font-size: 0.85rem; color: #E8D5A3; margin-top: 2px; }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================
+         START SCREEN
+    ============================================ -->
+    <div id="start-screen">
+        <div class="start-image-container" onclick="startInvitation()">
+            <img src="front.png" alt="Click to Open Invitation" class="start-image">
+            <div class="click-hint">Click Anywhere to Open</div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         VIDEO CONTAINER
+    ============================================ -->
+    <div id="video-container">
+        <video id="intro-video" playsinline>
+            <source src="front opening clip number one.mp4" type="video/mp4">
+        </video>
+        <div class="video-progress"></div>
+        <div class="video-loading">LOADING...</div>
+    </div>
+
+    <!-- ============================================
+         FLASH MESSAGE
+    ============================================ -->
+    <div id="flash">
+        <div class="flash-content">
+            <p class="flash-intro">We Invite You to Celebrate Our</p>
+            <h2 class="flash-title">Mehandi & Walima</h2>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MAIN WEBSITE
+    ============================================ -->
+    <div id="main-website" style="display:none;">
+
+        <!-- Music Button -->
+        <div class="music-btn" id="music-btn" title="Toggle Music">
+            <i class="fas fa-music"></i>
+            <div class="sound-waves">
+                <div class="sound-wave"></div><div class="sound-wave"></div><div class="sound-wave"></div><div class="sound-wave"></div><div class="sound-wave"></div>
+            </div>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="2.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero" id="hero">
+            <video class="hero-bg-video" autoplay muted loop playsinline>
+                <source src="section one video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="hero-decor-top fade-up">
+                    <div class="decor-stars"><span class="decor-line"></span><span>✦</span><span>✦</span><span>✦</span><span class="decor-line"></span></div>
+                </div>
+
+                <!-- SUBTITLES -->
+                <div class="subtitle-box fade-up">
+                    <div class="subtitle-slide active">
+                        <div class="arabic-text">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+                        <div class="english-trans">"And We created you in pairs"</div>
+                    </div>
+                    <div class="subtitle-slide">
+                        <div class="event-date-sub">6, Feb 2026</div>
+                        <div class="event-name-sub">✨ Mehandi ✨</div>
+                        <div class="venue-sub">Venue: Dustoor Events</div>
+                    </div>
+                    <div class="subtitle-slide">
+                        <div class="event-date-sub">7, Feb 2026</div>
+                        <div class="event-name-sub">✨ Walima ✨</div>
+                        <div class="venue-sub">Venue: KNOT EVENT</div>
+                    </div>
+                </div>
+
+                <div class="hero-names-wrapper">
+                    <h1 class="hero-names">Saleem</h1>
+                    <span class="hero-ampersand">With</span>
+                    <h1 class="hero-names hero-bride">D/O Iftikhar Ahmed</h1>
+                </div>
+
+                <div class="hero-date-box">
+                    <div class="date-border date-border-top"></div><div class="date-border date-border-bottom"></div><div class="date-border date-border-left"></div><div class="date-border date-border-right"></div>
+                    <div class="date-corner date-corner-tl"></div><div class="date-corner date-corner-tr"></div><div class="date-corner date-corner-bl"></div><div class="date-corner date-corner-br"></div>
+                    <span class="hero-date">FEBRUARY 6, 2026</span>
+                    <span class="hero-date">FEBRUARY 7, 2026</span>
+                    <p class="hero-date">You are Invited</p>
+                </div>
+            </div>
+            <div class="scroll-indicator"><span class="scroll-text">Scroll Down</span><div class="scroll-mouse"><div class="scroll-wheel"></div></div></div>
+        </section>
+
+        <!-- ===== COUNTDOWN SECTION ===== -->
+        <section class="section section-alt" id="countdown">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <div class="section-icon">⏱️</div>
+                    <p class="section-num">SECTION ONE</p>
+                    <h2 class="section-title">Counting Every Moment</h2>
+                    <div class="section-title-underline"></div>
+                </div>
+                <div class="countdown-wrapper fade-up">
+                    <div class="countdown-grid">
+                        <div class="countdown-box"><div class="countdown-num" id="days">00</div><div class="countdown-label">Days</div></div>
+                        <div class="countdown-box"><div class="countdown-num" id="hours">00</div><div class="countdown-label">Hours</div></div>
+                        <div class="countdown-box"><div class="countdown-num" id="minutes">00</div><div class="countdown-label">Minutes</div></div>
+                        <div class="countdown-box"><div class="countdown-num" id="seconds">00</div><div class="countdown-label">Seconds</div></div>
+                    </div>
+                    <p class="countdown-msg">"Two hearts, one beautiful journey begins..."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================
+             1. MEHANDI SECTION (PROGRAM FIRST, THEN MAP)
+        ============================================= -->
+        <section class="section" id="mehandi-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <div class="section-icon">✨</div>
+                    <p class="section-num">FEBRUARY 6, 2026</p>
+                    <h2 class="section-title">Mehandi Celebration</h2>
+                    <div class="section-title-underline"></div>
+                    <p class="section-subtitle">Colors, Music & Tradition</p>
+                </div>
+
+                <!-- A. MEHANDI DAY PROGRAM (LIST) -->
+                <div class="timeline">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">7:00 PM</span>
+                        <h3 class="timeline-title">Rasm-e-Henna</h3>
+                        <p class="timeline-desc">Traditional ceremony with family</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">8:00 PM</span>
+                        <h3 class="timeline-title">Dinner Served</h3>
+                        <p class="timeline-desc">Delicious traditional feast</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">10:00 PM</span>
+                        <h3 class="timeline-title">Qawali Night</h3>
+                        <p class="timeline-desc">Music and Celebration</p>
+                    </div>
+                </div>
+
+                <!-- B. MEHANDI VENUE & MAP -->
+                <div class="venue-card fade-up">
+                    <div class="venue-grid">
+                        <div class="venue-info">
+                            <div class="venue-icon"><i class="fas fa-map-marker-alt"></i></div>
+
+                            <!-- Venue Name Updated -->
+                            <h3 class="venue-name">Dustoor Events</h3>
+
+                            <p class="venue-address">
+                                <i class="fas fa-map-pin"></i> GH35+Q88, Ghazipur, Sialkot, Pakistan<br><br>
+                                <strong>Facilities:</strong><br>
+                                <i class="fas fa-car"></i> Valet Parking Available<br>
+
+                                <!-- MEHANDI GET DIRECTION BUTTON -->
+                                <a href="https://www.google.com/maps/dir//Dustoor+Events,+GH35%2BQ88,+Ghazipur,+Sialkot,+Pakistan/@32.5037358,74.5230814,15z" target="_blank" class="btn-direction">
+                                   Get Direction <i class="fas fa-location-arrow"></i>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="venue-map">
+                            <!-- MEHANDI MAP IFRAME -->
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3369.87654321!2d74.5583392!3d32.5044238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391eeaedfe1ae9c7%3A0x33b1d70e7e6d2c89!2sDustoor%20Events!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================
+             2. WALIMA SECTION (PROGRAM FIRST, THEN MAP)
+        ============================================= -->
+        <section class="section section-alt" id="walima-section">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <div class="section-icon">📍</div>
+                    <p class="section-num">FEBRUARY 7, 2026</p>
+                    <h2 class="section-title">Walima Celebration</h2>
+                    <div class="section-title-underline"></div>
+                    <p class="section-subtitle">Join us for the Grand Reception</p>
+                </div>
+
+                <!-- A. WALIMA DAY PROGRAM (LIST) -->
+                <div class="timeline">
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">7:00 PM</span>
+                        <h3 class="timeline-title">Reception / Baraat</h3>
+                        <p class="timeline-desc">Arrival of Guests</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">8:00 PM</span>
+                        <h3 class="timeline-title">Grand Dinner</h3>
+                        <p class="timeline-desc">Exquisite multi-cuisine feast</p>
+                    </div>
+                    <div class="timeline-item fade-up">
+                        <span class="timeline-time">10:00 PM</span>
+                        <h3 class="timeline-title">Grand Finale / Rukhsati</h3>
+                        <p class="timeline-desc">Conclusion of Event</p>
+                    </div>
+                </div>
+
+                <!-- B. WALIMA VENUE & MAP -->
+                <div class="venue-card fade-up">
+                    <div class="venue-grid">
+                        <div class="venue-info">
+                            <div class="venue-icon"><i class="fas fa-building"></i></div>
+                            <h3 class="venue-name">Knot Club Marquee</h3>
+                            <p class="venue-address">
+                                <i class="fas fa-map-pin"></i> GGFX+47F, Sialkot Cantonment, Sialkot, Pakistan<br><br>
+                                <strong>Facilities:</strong><br>
+                                <i class="fas fa-car"></i> Parking Available<br>
+                                <i class="fas fa-concierge-bell"></i> Valet Service<br>
+
+                                <!-- WALIMA GET DIRECTION BUTTON -->
+                                <a href="https://www.google.com/maps/dir//Knot+Club+Marquee,+GGFX%2B47F,+Sialkot+Cantonment,+Sialkot,+Pakistan/@32.5237265,74.5486937,17z" target="_blank" class="btn-direction">
+                                   Get Direction <i class="fas fa-location-arrow"></i>
+                                </a>
+                            </p>
+                        </div>
+                        <div class="venue-map">
+                            <!-- WALIMA MAP IFRAME -->
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.925760459584!2d74.5461187747866!3d32.52372647377033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391eeb0010d2d791%3A0x41c28fc329014db2!2sKnot%20Club%20Marquee!5e0!3m2!1sen!2s!4v1708500000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="footer-decor"></div>
+            <div class="footer-content fade-up">
+                <p class="footer-monogram">J  D</p>
+                <p class="footer-msg">"We can't wait to celebrate with you!"</p>
+                <p class="footer-names">With Love, JAMAL DIN FAMILY </p>
+                <div class="footer-line"></div>
+                <p class="footer-credit">© 2026 · Made with <i class="fas fa-heart"></i> for a special day</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ===== ELEMENTS =====
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        const startScreen = document.getElementById('start-screen');
+        const videoContainer = document.getElementById('video-container');
+        const introVideo = document.getElementById('intro-video');
+        const mainWebsite = document.getElementById('main-website');
+        const flashEffect = document.getElementById('flash');
+        let musicPlaying = false;
+
+        // ===== SUBTITLE ROTATION =====
+        function startSubtitleRotation() {
+            const slides = document.querySelectorAll('.subtitle-slide');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % totalSlides;
+                slides[currentSlide].classList.add('active');
+            }, 3000);
+        }
+
+        // ===== START INVITATION =====
+        function startInvitation() {
+            startScreen.style.display = 'none';
+            videoContainer.style.display = 'block';
+            
+            // 1. PLAY MUSIC IMMEDIATELY
+            bgMusic.play().then(() => {
+                musicBtn.classList.add('playing');
+                musicPlaying = true;
+            }).catch(error => {
+                console.log("Audio autoplay prevented by browser:", error);
+            });
+
+            // 2. PLAY VIDEO IMMEDIATELY
+            introVideo.play().catch(function(error) {
+                console.log('Video autoplay prevented:', error);
+            });
+            
+            // 3. EVENT LISTENER FOR VIDEO END
+            introVideo.addEventListener('ended', function() {
+                triggerFlash();
+                setTimeout(function() {
+                    videoContainer.style.display = 'none';
+                    mainWebsite.style.display = 'block';
+                    startSubtitleRotation();
+                }, 2800);
+            });
+            
+            introVideo.addEventListener('timeupdate', function() {
+                const progress = (introVideo.currentTime / introVideo.duration) * 100;
+                document.querySelector('.video-progress').style.width = progress + '%';
+            });
+        }
+
+        // ===== FLASH EFFECT =====
+        function triggerFlash() {
+            flashEffect.classList.add('active');
+            createRosePetals();
+            setTimeout(function() {
+                flashEffect.classList.remove('active');
+            }, 3000);
+        }
+
+        // ===== ROSE PETALS =====
+        function createRosePetals() {
+            const petalCount = 150; 
+            const colors = ['radial-gradient(ellipse at center, #e74c3c 0%, #c0392b 50%, #a93226 100%)', 'radial-gradient(ellipse at center, #ff6b6b 0%, #e74c3c 50%, #c0392b 100%)'];
+            
+            for (let i = 0; i < petalCount; i++) {
+                setTimeout(function() {
+                    const petal = document.createElement('div');
+                    petal.className = 'rose-petal';
+                    const size = Math.random() * 30 + 12;
+                    petal.style.width = size + 'px';
+                    petal.style.height = size + 'px';
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.top = '-50px';
+                    petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    petal.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+                    document.body.appendChild(petal);
+                    
+                    const duration = 2500 + Math.random() * 2500;
+                    const horizontalMovement = (Math.random() - 0.5) * 300;
+                    petal.animate([
+                        { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 1 },
+                        { transform: 'translateY(110vh) translateX(' + horizontalMovement + 'px) rotate(360deg)', opacity: 0 }
+                    ], { duration: duration, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' });
+                    setTimeout(() => petal.remove(), duration);
+                }, i * 25);
+            }
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        function initScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => entry.target.classList.add('show'), index * 100);
+                    }
+                });
+            }, { threshold: 0.1 });
+            elements.forEach(el => observer.observe(el));
+        }
+        window.addEventListener('load', initScrollAnimations);
+
+        // ===== MUSIC TOGGLE =====
+        musicBtn.addEventListener('click', function () {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicBtn.classList.add('playing');
+                musicPlaying = true;
+            }
+        });
+
+        // ===== COUNTDOWN =====
+        const weddingDate = new Date("Feb 7, 2026 19:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById("days").textContent = String(days).padStart(2, '0');
+                document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+                document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+            }
+        }, 1000);
+
+        // ===== PARALLAX =====
+        window.addEventListener('scroll', function () {
+            const scrolled = window.scrollY;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent && scrolled < 900) {
+                heroContent.style.transform = 'translateY(' + (scrolled * 0.35) + 'px)';
+                heroContent.style.opacity = Math.max(0, 1 - scrolled / 550);
+            }
+        });
+    </script>
+</body>
+</html>
